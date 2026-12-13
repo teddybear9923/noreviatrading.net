@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Noreviat Trading – Trgovina robom, pouzdano od nabave do isporuke</title>
+<meta name="description" content="Noreviat Trading bavi se nabavom, uvozom, izvozom i veleprodajom robe – s provjerenim dobavljačima i jasnim uvjetima.">
+<meta property="og:title" content="Noreviat Trading – Trgovina robom">
+<meta property="og:description" content="Nabava, uvoz, izvoz i veleprodaja robe.">
+<meta property="og:url" content="https://noreviatrading.net/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#D2B48C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='8' width='24' height='18' fill='%231F3B2D'/%3E%3Cpath d='M4 13h24' stroke='%23D2B48C' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --kraft: #D2B48C;
+    --kraft-svijetli: #E3CDA8;
+    --suma: #1F3B2D;
+    --tinta: #1A1A17;
+    --zig: #A8332A;
+    --slab: Rockwell, "Rockwell Nova", "Roboto Slab", "Arvo", Georgia, serif;
+    --tekst: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--kraft); color: var(--tinta); font: 400 1.0625rem/1.6 var(--tekst);
+    background-image: radial-gradient(rgba(26, 26, 23, .05) 1px, transparent 1px); background-size: 6px 6px; }
+  h1, h2, h3, p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--suma); outline-offset: 3px; }
+  .okvir { max-width: 72rem; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+
+  [data-zentrale]:empty { display: none; }
+  .red:not(:has([data-zentrale]:not(:empty))) { display: none; }
+
+  .zaglavlje { display: flex; justify-content: space-between; align-items: center; padding-block: 1.4rem; border-bottom: 2px dashed rgba(26, 26, 23, .35); }
+  .marka { font: 700 1.4rem var(--slab); text-decoration: none; }
+  .zaglavlje nav { display: flex; gap: 1.6rem; font: 700 1rem var(--slab); }
+  .zaglavlje nav a { text-decoration: none; }
+  .zaglavlje nav a:hover { color: var(--zig); }
+
+  /* Uvod kao otpremna naljepnica */
+  .uvod { padding-block: clamp(3rem, 8vh, 5rem); }
+  .naljepnica { position: relative; background: var(--kraft-svijetli); border: 3px solid var(--tinta); display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .naljepnica .glavno { padding: clamp(1.6rem, 4vw, 3rem); border-right: 3px solid var(--tinta); }
+  .naljepnica h1 { font: 700 clamp(2.4rem, 5.6vw, 4.6rem)/1.02 var(--slab); }
+  .naljepnica p { margin-top: 1.2rem; font-size: 1.15rem; max-width: 32rem; }
+  .naljepnica .strana { display: grid; grid-template-rows: auto 1fr auto; }
+  .polje { padding: 1rem 1.2rem; border-bottom: 3px solid var(--tinta); }
+  .polje small { display: block; font-size: .85rem; color: #5A4F40; }
+  .polje b { font: 700 1.15rem var(--slab); }
+  .barkod { padding: 1.2rem; display: flex; align-items: flex-end; }
+  .barkod svg { width: 100%; height: 5rem; }
+  .gumb { display: block; padding: 1rem 1.2rem; background: var(--suma); color: var(--kraft-svijetli); font: 700 1.1rem var(--slab); text-decoration: none; text-align: center; }
+  .gumb:hover { background: var(--tinta); }
+  .zig { position: absolute; right: 1.2rem; top: -1.3rem; padding: .4rem 1rem; border: 3px solid var(--zig); color: var(--zig); font: 700 1.1rem var(--slab); letter-spacing: .08em; transform: rotate(-8deg); background: rgba(227, 205, 168, .85); }
+
+  /* Traka koja teče */
+  .traka { overflow: hidden; background: var(--suma); color: var(--kraft-svijetli); padding-block: 1rem; border-block: 3px solid var(--tinta); }
+  .traka-tijek { display: flex; width: max-content; gap: 3rem; font: 700 clamp(1.4rem, 3vw, 2.2rem) var(--slab); animation: tece 26s linear infinite; }
+  .traka-tijek span::after { content: "✦"; margin-left: 3rem; color: var(--kraft); }
+  .traka:hover .traka-tijek { animation-play-state: paused; }
+  @keyframes tece { to { transform: translateX(-50%); } }
+
+  /* Usluge kao kutije */
+  .usluge { padding-block: clamp(4rem, 10vh, 6rem); }
+  .naslov { font: 700 clamp(2rem, 4vw, 3.2rem) var(--slab); margin-bottom: 2rem; }
+  .kutije { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.2rem; }
+  .kutija { background: var(--kraft-svijetli); border: 3px solid var(--tinta); padding: 1.4rem; box-shadow: 6px 6px 0 var(--tinta); }
+  .kutija h3 { font: 700 1.3rem var(--slab); margin-bottom: .5rem; padding-bottom: .5rem; border-bottom: 2px dashed rgba(26, 26, 23, .4); }
+
+  /* Postupak */
+  .postupak { padding-block: 0 clamp(4rem, 10vh, 6rem); }
+  .koraci { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 3px solid var(--tinta); counter-reset: k; background: var(--kraft-svijetli); }
+  .koraci li { counter-increment: k; padding: 1.4rem; border-right: 3px solid var(--tinta); }
+  .koraci li:last-child { border-right: 0; }
+  .koraci li::before { content: "Korak " counter(k); display: inline-block; font: 700 .95rem var(--slab); color: var(--zig); border: 2px solid var(--zig); padding: .1rem .5rem; margin-bottom: .8rem; transform: rotate(-3deg); }
+  .koraci h3 { font: 700 1.2rem var(--slab); margin-bottom: .3rem; }
+
+  /* Kontakt */
+  .kontakt { background: var(--tinta); color: var(--kraft-svijetli); padding-block: clamp(4rem, 10vh, 6rem); }
+  .kontakt .okvir { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 3rem; align-items: end; }
+  .kontakt h2 { font: 700 clamp(2.2rem, 5vw, 4rem)/1.05 var(--slab); }
+  .kontakt .posta { display: inline-block; margin-top: 1.2rem; font: 700 clamp(1.2rem, 2.2vw, 1.7rem) var(--slab); color: var(--kraft); text-underline-offset: .2em; overflow-wrap: anywhere; }
+  .kontakt .podaci { display: grid; gap: .2rem; opacity: .85; }
+  .podnozje { background: var(--tinta); color: var(--kraft); border-top: 2px dashed rgba(210, 180, 140, .35); }
+  .podnozje .okvir { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.4rem; font-size: .95rem; }
+
+  @media (max-width: 900px) {
+    .naljepnica { grid-template-columns: 1fr; }
+    .naljepnica .glavno { border-right: 0; border-bottom: 3px solid var(--tinta); }
+    .kutije, .koraci { grid-template-columns: 1fr 1fr; }
+    .koraci li:nth-child(2) { border-right: 0; }
+    .koraci li:nth-child(-n+2) { border-bottom: 3px solid var(--tinta); }
+    .kontakt .okvir { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 540px) {
+    .zaglavlje nav a:not(.uvijek) { display: none; }
+    .kutije, .koraci { grid-template-columns: 1fr; }
+    .koraci li { border-right: 0; border-bottom: 3px solid var(--tinta); }
+    .koraci li:last-child { border-bottom: 0; }
+    .zig { right: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .traka-tijek { animation: none; } }
+</style>
+</head>
+<body>
+<div class="okvir">
+  <header class="zaglavlje">
+    <a class="marka" href="#">Noreviat Trading</a>
+    <nav aria-label="Navigacija">
+      <a href="#usluge">Usluge</a>
+      <a href="#postupak">Postupak</a>
+      <a class="uvijek" href="#kontakt">Kontakt</a>
+    </nav>
+  </header>
+
+  <section class="uvod" aria-labelledby="naslov">
+    <div class="naljepnica">
+      <span class="zig" aria-hidden="true">PROVJERENO</span>
+      <div class="glavno">
+        <h1 id="naslov">Roba koju trebate, od pouzdanih izvora.</h1>
+        <p>Noreviat Trading bavi se nabavom, uvozom, izvozom i veleprodajom robe – s provjerenim dobavljačima i jasnim uvjetima od prvog upita do isporuke.</p>
+      </div>
+      <div class="strana">
+        <div class="polje"><small>Pošiljatelj</small><b><span data-zentrale="firma">Noreviat Trading</span></b></div>
+        <div class="barkod" aria-hidden="true">
+          <svg viewBox="0 0 120 50" preserveAspectRatio="none" id="barkod"></svg>
+        </div>
+        <a class="gumb" href="#kontakt">Pošaljite upit</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="traka" aria-hidden="true">
+  <div class="traka-tijek">
+    <span>Nabava</span><span>Provjera kvalitete</span><span>Uvoz</span><span>Izvoz</span><span>Veleprodaja</span><span>Otprema</span>
+    <span>Nabava</span><span>Provjera kvalitete</span><span>Uvoz</span><span>Izvoz</span><span>Veleprodaja</span><span>Otprema</span>
+  </div>
+</div>
+
+<div class="okvir">
+  <section class="usluge" id="usluge" aria-labelledby="usluge-naslov">
+    <h2 class="naslov" id="usluge-naslov">Što nudimo</h2>
+    <div class="kutije">
+      <article class="kutija"><h3>Nabava</h3><p>Pronalazimo i ugovaramo robu prema vašim zahtjevima i količinama.</p></article>
+      <article class="kutija"><h3>Uvoz i izvoz</h3><p>Brinemo o dokumentaciji, carini i prijevozu preko granica.</p></article>
+      <article class="kutija"><h3>Veleprodaja</h3><p>Opskrbljujemo tvrtke i trgovce robom u većim količinama.</p></article>
+      <article class="kutija"><h3>Kontrola kvalitete</h3><p>Provjeravamo robu prije otpreme kako ne bi bilo iznenađenja.</p></article>
+    </div>
+  </section>
+
+  <section class="postupak" id="postupak" aria-labelledby="postupak-naslov">
+    <h2 class="naslov" id="postupak-naslov">Kako to ide</h2>
+    <ol class="koraci">
+      <li><h3>Upit</h3><p>Javite nam što trebate i u kojoj količini.</p></li>
+      <li><h3>Ponuda</h3><p>Dobivate ponudu s cijenom, rokom i uvjetima.</p></li>
+      <li><h3>Narudžba</h3><p>Nakon potvrde organiziramo nabavu i provjeru.</p></li>
+      <li><h3>Isporuka</h3><p>Roba stiže na dogovorenu adresu.</p></li>
+    </ol>
+  </section>
+</div>
+
+<section class="kontakt" id="kontakt" aria-labelledby="kontakt-naslov">
+  <div class="okvir">
+    <div>
+      <h2 id="kontakt-naslov">Trebate robu? Pišite nam.</h2>
+      <a class="posta" data-zentrale="email" href="mailto:prodaja@noreviatrading.net">prodaja@noreviatrading.net</a>
+    </div>
+    <div class="podaci">
+      <p class="red"><span data-zentrale="firma">Noreviat Trading</span></p>
+      <p class="red"><span data-zentrale="ansprechpartner"></span></p>
+      <p class="red"><span data-zentrale="adresse"></span></p>
+      <p class="red"><span data-zentrale="stadt"></span></p>
+      <p class="red"><span data-zentrale="land"></span></p>
+    </div>
+  </div>
+</section>
+<footer class="podnozje">
+  <div class="okvir">
+    <span>© <span data-zentrale="firma">Noreviat Trading</span></span>
+    <a href="/impressum.html">Pravne informacije</a>
+  </div>
+</footer>
+
+<script>
+// Ukrasni crtični kod (bez značenja)
+(() => {
+  const svg = document.getElementById('barkod')
+  let x = 0, html = ''
+  while (x < 118) {
+    const w = [1, 1, 2, 3][Math.floor(Math.random() * 4)]
+    html += `<rect x="${x}" y="0" width="${w}" height="50" fill="#1A1A17"/>`
+    x += w + [1, 2, 2, 3][Math.floor(Math.random() * 4)]
+  }
+  svg.innerHTML = html
+})()
+</script>
+</body>
+</html>
